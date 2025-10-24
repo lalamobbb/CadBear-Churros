@@ -1,0 +1,107 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CadBear | Products</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.png" type="image/png">
+</head>
+<body>
+  <header>
+    <div class="logo">CadBear 🧸</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="about.html">About Us</a>
+      <a href="why-choose-us.html">Why Us</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="contact-us.html">Contact Us</a>
+    </nav>
+    <a href="order.html" class="order-btn">Order Now 🍩</a>
+  </header>
+
+  <main>
+    <div class="products-content">
+      <h1>🐻 Products 🐻</h1>
+
+      <!-- PRODUCT 1 -->
+      <div class="product-card" 
+           data-name="Churros with Ganache Dip"
+           data-desc="Crispy churros with a soft inside coated in cinnamon sugar, served with a rich chocolate ganache dip for a smooth and satisfying taste."
+           data-img="ganache.jpg">
+        <img src="ganache.jpg" alt="Ganache Churro" class="product-image">
+        <h3 class="product-name">Churros with Ganache Dip</h3>
+        <p class="product-price">₱45.00</p>
+      </div>
+
+      <!-- PRODUCT 2 -->
+      <div class="product-card" 
+           data-name="Churros with Oreo Dip"
+           data-desc="Crispy churros with a soft inside coated in cinnamon sugar, paired with a creamy Oreo ganache dip topped with crushed Oreo bits for added crunch and flavor."
+           data-img="oreo.jpg">
+        <img src="oreo.jpg" alt="Oreo Churro" class="product-image">
+        <h3 class="product-name">Churros with Oreo Dip</h3>
+        <p class="product-price">₱50.00</p>
+      </div>
+
+      <!-- PRODUCT 3 -->
+      <div class="product-card" 
+           data-name="Churros with Strawberry Dip"
+           data-desc="Crispy churros with a soft inside coated in cinnamon sugar, served with a sweet strawberry Oreo ganache dip and cookie bits for a fruity and chocolatey twist."
+           data-img="strawberry.jpg">
+        <img src="strawberry.jpg" alt="Strawberry Churro" class="product-image">
+        <h3 class="product-name">Churros with Strawberry Dip</h3>
+        <p class="product-price">₱60.00</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- 🧁 MODAL -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <img id="modalImage" src="" alt="Product Image">
+      <h2 id="modalName"></h2>
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 CadBear. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const modal = document.getElementById("productModal");
+    const modalImg = document.getElementById("modalImage");
+    const modalName = document.getElementById("modalName");
+    const modalDesc = document.getElementById("modalDesc");
+    const closeBtn = document.querySelector(".close");
+
+    document.querySelectorAll(".product-card").forEach(card => {
+      card.addEventListener("click", () => {
+        modalImg.src = card.dataset.img;
+        modalName.textContent = card.dataset.name;
+        modalDesc.textContent = card.dataset.desc;
+        modal.classList.add("show");
+      });
+    });
+
+    closeBtn.addEventListener("click", () => {
+      modal.classList.add("hide");
+      setTimeout(() => {
+        modal.classList.remove("show", "hide");
+      }, 300);
+    });
+
+    modal.addEventListener("click", e => {
+      if (e.target === modal) {
+        modal.classList.add("hide");
+        setTimeout(() => {
+          modal.classList.remove("show", "hide");
+        }, 300);
+      }
+    });
+  </script>
+</body>
+</html>

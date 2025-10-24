@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Cadbear | Order</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.png" type="image/png">
+</head>
+<body>
+  <header>
+  <div class="logo">CadBear 🧸</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html" class="active">Products</a>
+    <a href="about.html">About Us</a>
+    <a href="why-choose-us.html">Why Us</a>
+    <a href="feedback.html">Feedback</a>
+    <a href="contact-us.html">Contact Us</a>
+  </nav>
+    <a href="order.html" class="order-btn">Order Now 🐻</a>
+  </header>
+    <section id="order" class="order-now">
+  <h2>🐻 Order Now 🐻</h2>
+  <p>Craving CadBear Churros? Fill out the form below!</p>
+
+  <form id="orderForm">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="tel" id="contact" placeholder="Contact Number" required>
+    <select id="product" required>
+      <option value="" disabled selected>Select a Churro</option>
+      <option>Churros with Ganache Dip - ₱45</option>
+      <option>Churros with Oreo Dip - ₱50</option>
+      <option>Churros with Strawberry Dip - ₱60</option>
+    </select>
+    <input type="number" id="quantity" placeholder="Quantity" min="1" value="1" required>
+    <textarea id="address" placeholder="Delivery Address" rows="3" required></textarea>
+    <button type="submit">Submit Order</button>
+  </form>
+
+  <div id="successMessage" class="success-message">🎉 Order Successful! Thank you for choosing CadBear Churros!</div>
+</section>
+<script>
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Show success message
+  const message = document.getElementById('successMessage');
+  message.style.display = 'block';
+
+  // Clear form
+  this.reset();
+
+  // Hide message after 3 seconds
+  setTimeout(() => {
+    message.style.display = 'none';
+  }, 3000);
+});
+</script>
+<footer>
+    <p>© 2025 CadBear. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
